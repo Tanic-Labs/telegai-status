@@ -194,7 +194,7 @@ jobs:
           check_service function_edge_logs "audio-generation"  "Audio Generation"  400 '/functions/v1/chatterbox-tts$'
           check_service function_edge_logs "voice-generation"  "Voice Generation"  400 '/functions/v1/fish-tts$'
           # Image Generation: double check — vision metrics + img queue
-          VISION_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "https://vision.termo.ai/metrics")
+          VISION_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "https://agent.termo.ai/health")
           QUEUE_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "https://img.termo.ai/queue")
 
           VISION_OK=false; QUEUE_OK=false
@@ -220,7 +220,7 @@ jobs:
           check_service function_edge_logs "video-generation"  "Video Generation"  400 '/functions/v1/wan-video-generation$'
           check_metrics "context" "Standard" "https://cydonia.termo.ai/metrics"
           check_metrics "quality" "Max" "https://max.termo.ai/metrics"
-          check_metrics "ultra" "Ultra" "https://gpu.termo.ai/metrics"
+          check_metrics "ultra" "Ultra" "https://ultra.termo.ai/health"
 
           # Database (error threshold: >= 500, only server errors)
           check_service edge_logs "database" "Database" 500 '/rest/v1/'
